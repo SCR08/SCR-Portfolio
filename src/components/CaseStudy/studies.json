@@ -1,0 +1,112 @@
+{
+  "category-studio": {
+    "name": "Category Studio", "role": "Front-end development", "scope": "Live React app",
+    "title": "From a blank section to code you can take with you",
+    "intro": "I built a visual editor for laying out category links, checking them at different screen sizes and exporting the finished section.",
+    "sections": [
+      ["What happens after the preview?", "A category grid can look great inside a design tool. The harder part is getting it onto a retailer’s site. I wanted someone to be able to take the section out of the editor and use it on a page they already manage."],
+      ["Two ways to finish", "Sometimes a layout needs another round of edits. I used Supabase to save the work so you can come back to it. When the section is ready, you can export standalone HTML, CSS and JavaScript. The destination site doesn’t need to run React."],
+      ["Try it with a long label", "Open the editor and put a short category name next to a long one. Switch to a narrow preview and see where the words wrap. That’s the kind of detail I want to catch while I can still change the layout in the editor."]
+    ]
+  },
+  "cinema": {
+    "name": "Movie Theater App", "role": "UX research and design", "scope": "Mobile prototype · 5 months",
+    "title": "Which Friday is movie night?",
+    "intro": "I started with a movie trailer app. Two rounds of usability testing changed how I showed the dates beneath a film.",
+    "sections": [
+      ["From trailer to showtime", "I interviewed people who watch trailers to decide what to see, including older viewers planning a family outing. They described buffering, crashes and trouble using assistive technology. I sketched two paths through the app, including one with extra accessibility options."],
+      ["A weekday wasn’t enough", "My first schedule listed Monday through Friday with a dropdown for each day. People wanted to know the actual date and whether they could book further ahead. I paired each weekday with its date and added a week selector.",["First schedule with weekdays only","Revised schedule with dates and a week selector"]],
+      ["Planning further ahead", "People also wanted to see how long a film would be showing. I added a calendar so they could pick a range of dates. My next test would be to ask someone using a screen reader to find the last Saturday showing and confirm the date before choosing a seat.",["Calendar with a highlighted date range"],2]
+    ]
+  },
+  "solar": {
+    "name": "Solar Farm for Social Good", "role": "UX research and design", "scope": "App and responsive web concept · 2–3 weeks",
+    "title": "A second solar proposal was hiding in plain sight",
+    "intro": "I designed a way for neighbors to explore possible solar farm sites. In testing, people missed an entire set of results.",
+    "sections": [
+      ["Starting with the electricity bill", "At community events, I spoke with people interested in solar energy and people who simply wanted a smaller bill. Apartment residents had questions about how they could participate. I broke the calculation into steps so people could tackle one question at a time."],
+      ["Where did the menu go?", "I’d put navigation behind the profile icon to leave room for the main task. People asked for a menu they could see. I moved the options into a bottom bar and kept the button to start a calculation above it.",["Wireframe with the menu inside the profile","Mobile design with visible bottom navigation"]],
+      ["Making another option visible", "My first results screen relied on a sideways swipe. People could read the first proposal and leave without seeing another. I added an arrow below the result. I’d now test whether a label like “Next site” makes the comparison easier to discover.",["Original results with horizontally scrolling cards","Revised proposal with a map and next arrow"],2]
+    ]
+  },
+  "bank": {
+    "name": "Bank Website Concept", "role": "UX research and design", "scope": "Desktop and mobile prototype · 5–6 weeks",
+    "title": "Finding the right account before sending money",
+    "intro": "I prototyped a bank transfer on desktop and mobile. In testing, people struggled to tell where the menu icons would take them.",
+    "sections": [
+      ["What people worried about", "People who regularly sent money told me about unexpected fees and transaction errors. I mapped the journey from choosing an account through the transfer, then made a prototype that asked for one decision at a time."],
+      ["The cost of a tidy sidebar", "The icons in my first wireframe saved space, but people had to guess where they led. After testing, I put words beside the icons. On mobile I moved the main navigation to the bottom of the screen.",["Account overview with an icon rail","Revised account overview with labeled navigation"]],
+      ["Keeping account details close", "People wanted more information with less scrolling down the page. I tried a horizontal account selector above the transaction history. The tradeoff is discoverability. I’d test whether someone with several accounts can find the right one and verify the balance before sending money.",["Initial transaction page with a single account","Account selector above the transaction history"],2]
+    ]
+  },
+  "retail-migrations": {
+    "name": "Nationwide Marketing Group", "area": "nmg", "role": "Web implementation and migration", "scope": "40+ retailer websites",
+    "title": "Moving a store without losing the aisles",
+    "intro": "I migrated and redesigned more than 40 independent retail websites with the Nationwide Marketing Group team.",
+    "sections": [
+      ["One CMS, different stores", "A ten-page site and a sixty-page site can run on the same CMS and still need very different navigation. Each retailer brought its own catalog, branding and mix of existing content."],
+      ["What I reused", "I rebuilt page layouts and navigation with reusable components. That gave me a starting point for the next store while leaving room for different category structures. I worked with designers, migration specialists and account managers to resolve content and layout issues."],
+      ["Checking the result", "I reviewed mobile navigation, accessibility and technical SEO, then optimized interface elements and page content. Lighthouse performance scores improved by 30% on average across migrated sites. I used Lighthouse feedback alongside accessibility checks and built repeatable layouts with Bootstrap and Material UI."]
+    ]
+  },
+  "lead-magnets": {
+    "name": "EverBridal · Registration forms", "area": "everbridal", "role": "Contract web developer", "scope": "About 170 implementations",
+    "title": "Following a registration past the submit button",
+    "intro": "I connected registration forms on client sites to GoHighLevel and checked what happened to each submission.",
+    "sections": [
+      ["One registration, two sides", "A visitor needs to know their registration went through. The team needs the details in its CRM so it can follow up. A working button alone tells you very little about the second half."],
+      ["Following the data", "I adapted the form to the client’s site, checked the layout at different screen sizes and submitted test entries. I followed those entries into GoHighLevel and checked the automation that handled the reply."],
+      ["What I delivered", "I implemented roughly 170 forms across client platforms, averaging about 17 a month. Each implementation included a check of the registration journey. Those checks mattered most when a familiar form had to work inside a different site builder."]
+    ]
+  },
+  "web-redesigns": {
+    "name": "EverBridal · Website redesigns", "area": "everbridal", "role": "Contract web designer and developer", "scope": "12+ platforms",
+    "title": "Fixing mobile layouts across a dozen site builders",
+    "intro": "I redesigned and maintained client websites in WordPress, Wix, Squarespace and a mix of older site builders.",
+    "sections": [
+      ["The editor shaped the fix", "Even two WordPress sites could work very differently. A page built in Elementor and one built in Divi gave me different controls over spacing, layout and what appeared on smaller screens."],
+      ["Working inside the client’s setup", "I traced layout issues through the existing theme or builder, adjusted the affected sections and checked the page at mobile and desktop widths. For registration pages, that included checking the route to the form."],
+      ["After the redesign", "I stayed involved in maintenance and troubleshooting. That work extended to older Squarespace sites, domain settings and hosting support when the issue sat outside the page editor."]
+    ]
+  },
+  "delivery-system": {
+    "name": "EverBridal · Web operations", "area": "everbridal", "role": "Workflow design", "scope": "First team web workflow",
+    "title": "Giving web requests a clear finish line",
+    "intro": "I created the team’s first shared process for taking a website request from intake through testing and delivery.",
+    "sections": [
+      ["Different kinds of requests", "A new registration form called for a CRM check. A broken mobile layout needed a browser check. The team needed a common way to handle both kinds of work."],
+      ["Where testing belonged", "I mapped intake, implementation, quality checks and delivery as separate steps. That gave the team a point to check the work before handing it back to the account team."],
+      ["What happens later", "I included maintenance and changes in account status in the workflow. Those jobs still needed a clear handoff even after the original site was live."]
+    ]
+  },
+  "solanique-group": {
+    "name": "Solanique Group · Website", "area": "freelance", "role": "Freelance design and development", "scope": "Custom WordPress theme · 2026",
+    "title": "Designing the site and building the theme",
+    "intro": "I planned Solanique Group’s site structure and built the WordPress theme that powers the live website.",
+    "sections": [
+      ["Before the first template", "I organized the content into pages and mapped how visitors would move between them. That work helped me decide which parts of the interface could repeat across the site."],
+      ["From layout to WordPress", "I built the theme in PHP, split the layouts into reusable parts and used Vite to bundle the CSS and JavaScript. I adapted the layouts for small screens and checked that interactive controls worked with a keyboard."],
+      ["Going live", "I handled the build through production, including performance and technical SEO checks. The website was one part of the engagement. I also designed a library of seasonal emails in English and Spanish."]
+    ]
+  },
+  "seasonal-emails": {
+    "name": "Solanique Group · Email", "area": "freelance", "role": "Email design and HTML", "scope": "14 occasions · 2 languages",
+    "title": "One holiday, two languages, one small screen",
+    "intro": "I designed and coded 28 English and Spanish email drafts for Solanique Group, from Canada Day to Christmas.",
+    "sections": [
+      ["Room for both languages", "A headline that fits in English can take another line in Spanish. I built the layouts with presentation tables, inline CSS and responsive type, and included preheader text and image descriptions."],
+      ["The narrowest check", "I reviewed all 28 local drafts at 390 pixels wide for broken images and content spilling over the edge. Then I checked the templates inside GoHighLevel on desktop and mobile."],
+      ["Ready for review", "I saved 26 branded templates and reviewed 52 previews. I left the campaigns unscheduled for client review."]
+    ]
+  },
+  "fennec-mobile": {
+    "name": "Fennec", "area": "freelance", "role": "React Native contractor", "scope": "July–October 2025",
+    "title": "Getting a second mobile build working",
+    "intro": "I finished the iOS build and brought a working Android version closer to the same set of features.",
+    "sections": [
+      ["Two builds in different places", "I joined a mobile redesign already underway in Figma. The iOS app needed interface fixes and the Android build still had gaps in functionality."],
+      ["What I changed", "I translated the revised Figma designs into reusable React Native components and fixed critical usability issues. Shared components let me apply the same interface decisions across screens as both builds progressed."],
+      ["Where I left it", "I completed the iOS build and delivered a functional Android build. Some features still differed between platforms when my contract ended. The app and its screens are private."]
+    ]
+  }
+}

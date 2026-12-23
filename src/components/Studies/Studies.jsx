@@ -5,7 +5,7 @@ const Studies = () => {
   return (
     <section className="studies section" id='studies'>
         <h2 className="section__title">Studies</h2>
-      <span className="section__subtitle">My journey</span>
+      <span className="section__subtitle">Certificates and computer science coursework</span>
 
       <div className="studies studies__container container">
         <div className="studies__tabs">
@@ -22,7 +22,7 @@ const Studies = () => {
                 <div className="studies__data">
                   <div>
                     <h3 className="studies__title">Computer Science Coursework</h3>
-                      <span className="studies__subtitle">University of the People - approximately 50% of the associate program completed; studies paused</span>
+                      <span className="studies__subtitle">University of the People · Studies paused halfway through the associate program</span>
                       <div className="studies__duration">
                         <i className="uil uil-calendar-alt"></i> Nov 2023 - 2024
                       </div>
@@ -58,7 +58,7 @@ const Studies = () => {
                     <h3 className="studies__title">Google UX Design</h3>
                       <span className="studies__subtitle">Coursera / Google UX Design Professional Certificate</span>
                       <div className="studies__duration">
-                        <i className="uil uil-calendar-alt"></i> Dec 3, 2022
+                        <i className="uil uil-calendar-alt"></i> Nov 2022
                     </div>
                   </div>
 

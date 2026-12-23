@@ -13,7 +13,7 @@ const Frontend = () => {
 
                     <div>
                         <h3 className="skills__name">HTML</h3>
-                        <span className="skills__level">Semantic, accessible markup</span>
+                        <span className="skills__level">Semantic web pages and HTML email</span>
                     </div>
                 </div>
 
@@ -22,7 +22,7 @@ const Frontend = () => {
 
                     <div>
                         <h3 className="skills__name">CSS</h3>
-                        <span className="skills__level">Responsive interfaces</span>
+                        <span className="skills__level">Responsive layouts and inline email styles</span>
                     </div>
                 </div>
 
@@ -53,7 +53,7 @@ const Frontend = () => {
 
                     <div>
                         <h3 className="skills__name">React</h3>
-                        <span className="skills__level">Components and applications</span>
+                        <span className="skills__level">React Native, Vite and Supabase</span>
                     </div>
 
                 </div>

@@ -1,0 +1,36 @@
+.study{width:min(89%,1130px);margin:auto;padding-bottom:10vh}
+.study header,.study-meta,.study nav,.study-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 2rem;padding:24px 0;font-weight:750}
+.study header,.study nav{justify-content:space-between;border-bottom:1px solid var(--line)}
+.study a:not(.cta),.study summary{color:var(--accent-color);cursor:pointer}
+.study a:hover,.study summary:hover{text-decoration:underline;text-underline-offset:5px}
+.study-heading{padding-top:clamp(50px,8vw,110px)}
+.study small{font-weight:800;color:var(--accent-color);text-transform:uppercase;letter-spacing:.13em}
+html .study article h1,.study h2{font:var(--display);line-height:1.03;letter-spacing:-.025em;text-wrap:balance;margin:20px 0}
+html .study article h1{font-size:clamp(38px,6.5vw,98px)}
+.study h2{font-size:clamp(32px,4vw,54px);margin-top:0}
+.study p{line-height:1.75;font-size:clamp(17px,1.5vw,21px);max-width:62ch}
+.study-heading p{font-size:clamp(20px,2vw,27px);line-height:1.5}
+.study-meta{margin-top:30px;font-size:.9rem}
+.study-cover{width:100%;display:block}
+.study section,.study nav{border-top:1px solid var(--line)}
+.study-text{display:grid;grid-template-columns:1fr 3fr;padding:clamp(32px,6vw,84px) 0;gap:18px}
+.study-frames{display:flex;justify-content:center;align-items:flex-start;gap:5%;background:var(--container-color);padding:4%;margin-bottom:5%}
+.study-frames figure{flex:1;max-width:48%;margin:0;text-align:center}
+.study-frames img{max-height:540px;max-width:100%;vertical-align:middle;cursor:zoom-in}
+.study-frames figcaption{font-size:.9rem;margin-top:15px}
+.study-actions{margin-bottom:40px}
+.study nav{align-items:start}
+.study details a{display:block;padding:10px 0}
+.study [aria-current]{text-decoration:underline}
+@media(max-width:680px){
+ .study-text{display:block}
+ .study h2{margin-top:15px}
+ .study-frames{display:block}
+ .study-frames figure{max-width:100%;padding:15px 0}
+ .study header{font-size:.9rem;gap:12px}
+}
+.study-index{border-top:1px solid var(--line);margin-top:2rem;font-weight:750}
+.study-index summary{padding:20px 0;cursor:pointer;color:var(--accent-color)}
+.study-index div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));column-gap:2rem}
+.study-index a{padding:16px 0;border-bottom:1px solid var(--line);color:var(--title-color)}
+.study-index a:hover{text-decoration:underline}

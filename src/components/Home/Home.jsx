@@ -9,9 +9,9 @@ import ProjectGallery from './ProjectGallery'
 import '../Work/work.css'
 
 const worlds = [
-  ['racing','Grand Prix','Off track','I’ve loved racing since I was two. These days I build websites and tools for people with no time to fight an interface.',helmet],
-  ['firenze','Firenze','Journal','Ezio got me looking up at the rooftops of Florence. I bring that same curiosity to the way people find their way through a website.',florence],
-  ['keep','The Keep','Lore','I grew up drawn to stories of knights and difficult choices. My work is about making the next step clear, even on a complicated website.',keep]
+  ['racing','Grand Prix','Off track','I build websites and React tools. After moving 40+ retail sites, I still check the fastest route from the homepage to a product.',helmet],
+  ['firenze','Firenze','Journal','I design and build websites in English and Spanish. I’ve moved 40+ retail sites and built tools to make the next redesign easier.',florence],
+  ['keep','The Keep','Lore','I help people find their way through complex websites. I’ve rebuilt 40+ retail sites and designed forms that follow up with customers.',keep]
 ]
 const mode=React.createContext(null)
 function initialMode(){
@@ -86,7 +86,7 @@ export function Home(){
       <div className="eyeline">Front-end developer &amp; UX designer</div>
       <h1>Sebastian <span>Cruz</span></h1>
       <p>{story}</p>
-      <div className="primary"><a href="#work" className="cta">Explore work →</a><a href="#about">Meet me <Mark name="arrow"/></a></div>
+      <div className="primary"><a href="#work" className="cta">See case studies →</a><a href="#about">Meet me <Mark name="arrow"/></a></div>
     </div>
     <div className="choices"><a href="#personal" className="chapter"><Mark name="chapter"/>{['Behind the helmet','Inside the journal','Beyond the gates'][theme]} ↓</a>
       <Switch/>
@@ -103,7 +103,7 @@ const services=[
  ['Planning & UX','I map what visitors need, sketch the paths through the site and test a Figma prototype before starting the build.'],
  ['Front-end development','I build responsive websites, WordPress themes and React tools with reusable components, keyboard support and clear handoff notes.'],
  ['CMS migration','I move content and rebuild templates, then check the pages on mobile and test speed, accessibility and search visibility.'],
- ['Forms & automation','I connect lead forms to GoHighLevel, test what reaches the CRM and check the follow-up each person receives.']
+ ['Forms & email','I connect forms to GoHighLevel and build HTML emails in English and Spanish. I test the signup on a phone and check what lands in the inbox.']
 ]
 export function Services(){
   const {theme}=React.useContext(mode)
@@ -131,7 +131,7 @@ export function Services(){
 
 const interests=[
  ['Racing','I’ve loved racing since I was two. Scuderia Ferrari is my team. Ask me about drivers and I’ll start with Ayrton Senna, Fernando Alonso and Charles Leclerc.'],
- ['Games','Ezio’s trilogy in Assassin’s Creed has a special place in my heart. I love the Renaissance and the romance of medieval knighthood, even knowing how dark the reality was. My other worlds are The Witcher, Drakensang: The Dark Eye and Kingdom Come: Deliverance.'],
+ ['Games','Ezio’s trilogy in Assassin’s Creed got me looking up at the rooftops of Florence. That’s where the light theme here comes from. I love the Renaissance and the romance of medieval knighthood, even knowing how dark the reality was. My other worlds are The Witcher, Drakensang: The Dark Eye and Kingdom Come: Deliverance.'],
  ['Books','I’ll follow a clue through a Dan Brown thriller or a Sherlock Holmes mystery by Sir Arthur Conan Doyle. When I want to disappear into another world, I reach for The Lord of the Rings or Harry Potter.'],
  ['Music','Soft rock is home. I listen to rock from the ’50s all the way to today, but if I’m picking the music for a long drive, expect a lot of the ’80s and the 2000s.']
 ]

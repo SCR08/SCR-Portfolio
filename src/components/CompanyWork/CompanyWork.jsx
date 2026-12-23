@@ -1,3 +1,4 @@
+import StudyLink from '../CaseStudy/StudyLink'
 import React, { useState } from 'react';
 import CompanyPortfolio from './CompanyPortfolio';
 import CaseStudy from '../CaseStudy/CaseStudy';
@@ -7,17 +8,20 @@ import './companyWork.css';
 
 const workAreas = [
   { id: 'nmg', label: 'NMG Migrations' },
-  { id: 'everbridal', label: 'Everbridal' },
+  { id: 'everbridal', label: 'EverBridal' },
   { id: 'freelance', label: 'Freelance' }
 ];
 
 const CompanyWork = () => {
-  const [activeArea, setActiveArea] = useState('nmg');
+  const [activeArea, setActiveArea] = useState(() => {
+    const area = new URLSearchParams(window.location.search).get('area')
+    return workAreas.find(item => item.id === area)?.id || 'nmg'
+  });
 
   return (
     <section className="professional-work section" id="my-work">
-      <h2 className="section__title">My Work</h2>
-      <span className="section__subtitle">Professional work organized by role and engagement</span>
+      <h2 className="section__title">Experience</h2>
+      <span className="section__subtitle">Retail migrations, registration forms and freelance projects</span>
 
       <div className="work-area__tabs container" role="tablist" aria-label="Professional work areas">
         {workAreas.map((area) => (
@@ -46,14 +50,15 @@ const CompanyWork = () => {
         {activeArea === 'nmg' && (
           <div className="work-area__content">
             <div className="work-area__intro">
-              <span>NMG Nationwide Marketing Group</span>
-              <h3>Website migrations at portfolio scale</h3>
-              <p>Full-time implementation work across 40+ independent retail websites, combining CMS migration, responsive redesign, accessibility, SEO, performance, and cross-functional delivery.</p>
+              <span>Nationwide Marketing Group · Since March 2024</span>
+              <h3>Moving independent retailers to a new CMS</h3>
+              <p>I worked with the design, migration and account teams to rebuild stores ranging from 10 to 60 pages.</p>
             </div>
             <CaseStudy />
+            <StudyLink className="out" href="/work/retail-migrations/">Read the migration case study →</StudyLink>
             <div className="work-area__portfolio-heading">
               <h3>Selected live implementations</h3>
-              <p>A representative set of public client launches. Each site was delivered as part of the NMG team.</p>
+              <p>Here are some of the stores I helped launch with the NMG team.</p>
             </div>
             <CompanyPortfolio />
           </div>
@@ -62,15 +67,15 @@ const CompanyWork = () => {
         {activeArea === 'everbridal' && (
           <div className="work-area__content">
             <div className="work-area__intro">
-              <span>Everbridal - Contractor</span>
-              <h3>Lead-generation systems and multi-platform web delivery</h3>
-              <p>Client-facing implementation work presented by capability because individual client names and account details are confidential.</p>
+              <span>EverBridal - Contractor</span>
+              <h3>From a client’s website to their inbox</h3>
+              <p>I built registration forms, connected them to GoHighLevel and set up the team’s first web development workflow.</p>
             </div>
             <ExperienceCards items={everbridalWork} />
             <div className="platform-ecosystem" aria-labelledby="everbridal-platforms-title">
               <div className="platform-ecosystem__heading">
                 <span>Platform experience</span>
-                <h3 id="everbridal-platforms-title">A broad client website ecosystem</h3>
+                <h3 id="everbridal-platforms-title">Platforms I worked with</h3>
               </div>
               <div className="platform-ecosystem__grid">
                 {everbridalPlatforms.map((group) => (
@@ -88,8 +93,8 @@ const CompanyWork = () => {
           <div className="work-area__content">
             <div className="work-area__intro">
               <span>Freelance & contract engagements</span>
-              <h3>Independent web and product delivery</h3>
-              <p>Selected client engagements spanning custom website design, front-end development, and cross-platform product implementation.</p>
+              <h3>Client projects</h3>
+              <p>A custom WordPress site, a bilingual email library and a React Native app.</p>
             </div>
             <ExperienceCards items={freelanceWork} />
             <div className="work-area__cta">

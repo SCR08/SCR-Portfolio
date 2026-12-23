@@ -5,8 +5,8 @@ import './contact.css';
 const Contact = () => {
   return (
     <section className="contact section" id="contact">
-      <h2 className="section__title">Let's Connect</h2>
-      <span className="section__subtitle">Open to remote web implementation and front-end opportunities</span>
+      <h2 className="section__title">Get in touch</h2>
+      <span className="section__subtitle">Freelance projects and remote roles · English or Spanish</span>
 
       <div className="contact__container container grid">
         <div className="contact__content">
@@ -37,10 +37,10 @@ const Contact = () => {
         </div>
 
         <div className="contact__content contact__pitch">
-          <p className="contact__eyebrow">Available for the right next step</p>
-          <h3 className="contact__pitch-title">Need someone who can bridge implementation, front-end quality, and client communication?</h3>
-          <p>I am interested in remote roles where I can own web delivery, improve repeatable workflows, and keep growing with React and TypeScript.</p>
-          <a href="mailto:scruzr08@outlook.com?subject=Web%20opportunity%20for%20Sebastian%20Cruz" className="button button--flex">Start a conversation</a>
+          <p className="contact__eyebrow">Work with me</p>
+          <h3 className="contact__pitch-title">What should your visitors be able to do?</h3>
+          <p>Send me a link to your site and tell me where people get stuck. If you’re starting from scratch, a few lines about your idea and timeline are enough.</p>
+          <a href="mailto:scruzr08@outlook.com?subject=Web%20opportunity%20for%20Sebastian%20Cruz" className="button button--flex">Email Sebastian</a>
         </div>
       </div>
     </section>

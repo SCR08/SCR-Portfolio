@@ -1,10 +1,15 @@
+import studies from '../CaseStudy/studies.json'
+import StudyLink from '../CaseStudy/StudyLink'
 import React, {useRef, useState} from 'react'
 import {projectsData, projectsNav} from '../Work/Data'
 import {Mark} from './Artifacts'
 
 function ProjectGallery({accordion}) {
   const [filter, choose] = useState('All')
-  const [index, select] = useState(0)
+  const [index, select] = useState(() => {
+    const slug = new URLSearchParams(window.location.search).get('project')
+    return Math.max(0, projectsData.findIndex(item => item.slug === slug))
+  })
   const [expanded, expand] = useState(false)
   const items = projectsData.filter(p => filter === 'All' || filter === p.category)
   const project = items[index]
@@ -119,6 +124,7 @@ function ProjectGallery({accordion}) {
           <div key={project.id} className="project-copy">
             <h3>{project.title}</h3><p>{project.description}</p>
             <p className="tags">{project.tags.join('  ·  ')}</p>
+            <StudyLink className="out" href={'/work/'+project.slug+'/'}>Read case study →</StudyLink>
             {project.links.map(l=><a className="out" href={l.url} key={l.url} rel="noreferrer" target="_blank">{l.label} <Mark name="arrow"/></a>)}
           </div>
         </div>
@@ -128,6 +134,12 @@ function ProjectGallery({accordion}) {
         </div>}
       </div>
     </div>
+    <details className="study-index">
+      <summary>Browse all {Object.keys(studies).length} case studies</summary>
+      <div>{Object.entries(studies).map(([slug,study]) =>
+        <StudyLink key={slug} href={'/work/'+slug+'/'}>{study.name} →</StudyLink>
+      )}</div>
+    </details>
   </section>
 }
 export default ProjectGallery

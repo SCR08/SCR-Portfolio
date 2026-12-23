@@ -1,3 +1,5 @@
+import {StudyPage,currentStudy} from './components/CaseStudy/StudyPage'
+import studies from './components/CaseStudy/studies.json'
 import React from 'react'
 import "./App.css";
 import {World, Home, Projects, Services, Personal} from './components/Home/Home';
@@ -13,6 +15,13 @@ import "./studio.css";
 import "./motion.css";
 
 const App = () => {
+  React.useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1))
+    if (!target) return
+    const frame = requestAnimationFrame(() => target.scrollIntoView({behavior:'instant'}))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  if (Object.hasOwn(studies,currentStudy)) return <World><StudyPage slug={currentStudy}/></World>
   return (
     <World>
     <main className='main'>

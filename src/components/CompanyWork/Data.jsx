@@ -37,16 +37,16 @@ export const disclaimer = 'Implementation contribution by Sebastian Cruz as part
 export const everbridalWork = [
   {
     id: 'lead-magnets',
-    metric: '17+',
-    title: 'Lead Magnet & CRM Workflows',
-    description: 'End-to-end GoHighLevel implementations combining responsive forms, lead capture, CRM automations, testing, and client-ready delivery.',
+    metric: '≈170',
+    title: 'Registration forms and CRM',
+    description: 'I checked the path from a visitor filling out a form on their phone to the follow-up they received.',
     tags: ['GoHighLevel', 'CRM automation', 'Forms', 'Responsive QA']
   },
   {
     id: 'web-redesigns',
     metric: '12+ platforms',
     title: 'Website Builds, Redesigns & Optimization',
-    description: 'Built, redesigned, maintained, and troubleshot client websites across modern and legacy CMS environments, with a focus on responsive delivery, usability, SEO, and conversion.',
+    description: 'I redesigned client pages and fixed mobile layout problems in WordPress, Wix, Squarespace and older site builders.',
     tags: ['CMS delivery', 'Legacy platforms', 'Hosting', 'Technical support']
   },
   {
@@ -81,11 +81,18 @@ export const freelanceWork = [
     id: 'solanique-group',
     metric: 'Design + Dev',
     title: 'Solanique Group Custom WordPress Theme',
-    description: 'Designed and developed a bespoke premium WordPress experience from the ground up, translating client requirements into a modular custom theme built with PHP, Vite, modern CSS, and vanilla JavaScript. The engagement covered information architecture, responsive UI, accessible interactions, technical SEO, performance optimization, and production delivery.',
+    description: 'I planned the navigation, designed the pages and built the WordPress theme in PHP. I also handled accessibility, performance and technical SEO checks before launch.',
     tags: ['WordPress', 'PHP', 'Vite', 'Vanilla JavaScript', 'Accessibility', 'SEO & performance'],
     link: 'https://solaniquegroup.com/',
     linkLabel: 'View live website',
     note: 'Freelance web design and development contract. Client content and brand assets remain the property of Solanique Group.'
+  },
+  {
+    id: 'seasonal-emails',
+    metric: '28 drafts',
+    title: 'Solanique Group seasonal emails',
+    description: 'I designed HTML emails in English and Spanish for 14 occasions and checked 52 desktop and mobile previews in GoHighLevel.',
+    tags: ['HTML email', 'Inline CSS', 'GoHighLevel']
   },
   {
     id: 'fennec-mobile',

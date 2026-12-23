@@ -8,7 +8,7 @@ const about = () => {
   return (
     <section className="about section" id="about">
       <h2 className="section__title">About</h2>
-      <span className="section__subtitle">Implementation experience backed by customer empathy</span>
+      <span className="section__subtitle">From customer support to web design</span>
 
       <div className="about__container container grid">
         <img src={AboutImg} alt="Sebastian" className="about__img" />
@@ -16,12 +16,14 @@ const about = () => {
           <Info />
 
           <p className="about__description">
-          I am a bilingual Web Implementation Specialist and Front-End Developer based in Bogota, Colombia. I translate business and customer needs into responsive websites, reusable front-end components, and maintainable delivery workflows.
+          I’m Sebastian Cruz Ruidias, a web designer and front-end developer in Neiva, Colombia. Spanish is my first language. I also work in English (C2, EF SET 94/100).
           <br/><br/>
-          My background spans CMS migrations, React and TypeScript development, UX, accessibility, SEO, and more than five years of customer-facing work. That combination helps me communicate clearly, spot usability problems early, and deliver reliable experiences across teams and devices.
+          Before I built websites, I helped bank customers and Rockstar Games players get unstuck. Later, I coordinated interviews at Virtual Latinos. I still think about the person on the other end of a support ticket when I design a form. If something goes wrong, can they tell what to do next?
+          <br/><br/>
+          These days I move retail sites to new platforms, build WordPress themes and React tools, and design bilingual emails. For Solanique Group, I wrote the HTML for 28 drafts covering 14 occasions.
           </p>
 
-          <a download="Sebastian-Cruz-Resume.pdf" href={CV} className="button button--flex">Download resume
+          <a download="Sebastian-Cruz-Resume.pdf" href={CV} className="button button--flex">Download CV (PDF)
           <svg
                 className="button__icon"
                 xmlns="http://www.w3.org/2000/svg"

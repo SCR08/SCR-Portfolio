@@ -1,3 +1,4 @@
+import StudyLink from '../CaseStudy/StudyLink'
 import React from 'react';
 
 const ExperienceCards = ({ items }) => (
@@ -10,6 +11,7 @@ const ExperienceCards = ({ items }) => (
         <ul className="experience-card__tags" aria-label={`${item.title} tools and methods`}>
           {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
         </ul>
+        <StudyLink className="experience-card__link" href={'/work/'+item.id+'/'} aria-label={'Read case study for '+item.title}>Read case study →</StudyLink>
         {item.link && (
           <a
             className="experience-card__link"
