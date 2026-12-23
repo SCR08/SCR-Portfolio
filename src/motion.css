@@ -43,7 +43,6 @@
 .gallery.dragging button{cursor:grabbing}
 @media(max-width:620px){
   .accordion{gap:4px}
-  .accordion [aria-pressed=false]{min-width:44px}
   .catalog button{padding-inline:10px}
   .catalog>div{display:flex;flex-wrap:wrap}
   .zoom{right:6px;top:6px;width:44px;height:44px}
@@ -79,4 +78,34 @@
   @keyframes confirm{45%{scale:1.055}80%{scale:.992}}
   @keyframes unmask{from{clip-path:inset(0 0 100%);opacity:.55}to{clip-path:inset(0);opacity:1}}
   @keyframes arrive{from{opacity:0;translate:0 9px}to{opacity:1;translate:0}}
+}
+
+/* Keep each image at its open size. Slide and crop the panels around the
+   active slot so hover never resizes the underlying bitmaps. */
+@supports (width: 1cqw) {
+  .window { container-type:inline-size }
+  .accordion {
+    position:relative;
+    --space:10px;
+    --strip:max(44px, (100cqw - (var(--count) - 1) * var(--space)) / (var(--count) + 4));
+    --step:calc(var(--strip) + var(--space));
+  }
+  @media(max-width:860px){
+    .accordion { --space:4px; --strip:max(44px, (100cqw - (var(--count) - 1) * var(--space)) / (var(--count) + 8)) }
+  }
+  .accordion button {
+    position:absolute;
+    left:0;
+    width:calc(100% - (var(--count) - 1) * var(--step));
+    --inset:calc(50% - var(--strip) / 2);
+    transform:translate3d(calc(var(--slot) * var(--step) + var(--side) * var(--inset)),0,0);
+    clip-path:inset(0 var(--inset) round 8px);
+    transition:transform 220ms ease,clip-path 220ms ease,opacity 150ms ease;
+  }
+  .accordion [aria-pressed=true] { clip-path:inset(0 0 round 8px) }
+  .showcase[data-expanded=true] .accordion button {
+    transform:none;
+    width:100%;
+    clip-path:none;
+  }
 }

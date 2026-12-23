@@ -1,6 +1,6 @@
-import MovieBanner from '../../assets/Movie-Banner.png';
-import Solar1 from '../../assets/Solar1.png';
-import BankHero from '../../assets/BankHero.png';
+import MovieBanner from '../../assets/Movie-Banner.webp';
+import Solar1 from '../../assets/Solar1.webp';
+import BankHero from '../../assets/BankHero.webp';
 import CategoryStudio from '../../assets/category-studio.png';
 
 export const projectsData = [

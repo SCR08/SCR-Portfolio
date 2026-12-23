@@ -47,7 +47,8 @@ function ProjectGallery({accordion}) {
     const button = event.target.closest('button')
     if (!button) return
     hoverPoint.current = {x:event.clientX, y:event.clientY}
-    move(Number(button.dataset.index))
+    const target = Number(button.dataset.index)
+    if (target !== index) move(target)
   }
 
   function drag(event) {
@@ -91,15 +92,17 @@ function ProjectGallery({accordion}) {
     </div>
     <div className="showcase" data-expanded={expanded} onKeyDown={keyboard}>
       <div className="window">
-        <div id="project-images" ref={track} className={'gallery '+(accordion?'accordion':'curve')}
+        <div id="project-images" ref={track} style={{'--count':items.length}} className={'gallery '+(accordion?'accordion':'curve')}
           onPointerDown={start} onPointerMove={drag} onPointerUp={release} onPointerCancel={release}
           onLostPointerCapture={release}>
           {items.map((item,i)=>{
             const offset=i-index
-            return <button key={item.id} data-index={i} style={{'--distance':Math.abs(offset),'--offset':offset}}
+            return <button key={item.id} data-index={i} style={accordion
+                ? {'--slot':i, '--side':Math.sign(offset)}
+                : {'--distance':Math.abs(offset),'--offset':offset}}
               aria-label={item.title} aria-pressed={index===i} tabIndex={index===i?0:-1}
               onClick={e=>{if(!dragged.current || e.detail===0)move(i)}}>
-              <img src={item.image} alt="" draggable={false}/>
+              <img src={item.image} alt="" decoding="async" draggable={false}/>
             </button>
           })}
         </div>
