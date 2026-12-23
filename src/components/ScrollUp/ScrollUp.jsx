@@ -23,16 +23,16 @@ const ScrollUp = () => {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: 'auto',
     });
   };
 
   return (
     <button
-      className={`scrollup ${showScroll ? 'show-scroll' : ''}`}
+      tabIndex={showScroll?0:-1} aria-label="Back to top" className={`scrollup ${showScroll ? 'show-scroll' : ''}`}
       onClick={scrollToTop}
     >
-      <i className="uil uil-angle-up scrollup__icon"></i>
+      ↑
     </button>
   );
 };

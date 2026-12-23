@@ -1,3 +1,4 @@
+import {Mark} from '../Home/Artifacts'
 import React from 'react';
 import './contact.css';
 
@@ -13,24 +14,24 @@ const Contact = () => {
 
           <div className="contact__info">
             <div className="contact__card">
-              <i className='bx bx-mail-send contact__button-icon'></i>
+              <Mark name="letter"/>
               <h3 className="contact__card-title">Email</h3>
               <span className="contact__card-data">scruzr08@outlook.com</span>
-              <a href="mailto:scruzr08@outlook.com" className="contact__button">Send an email<i className="uil uil-angle-right contact__button-icon"></i></a>
+              <a href="mailto:scruzr08@outlook.com" className="contact__button">Send an email →</a>
             </div>
 
             <div className="contact__card">
-              <i className='uil uil-linkedin contact__button-icon'></i>
+              <Mark name="quill"/>
               <h3 className="contact__card-title">LinkedIn</h3>
               <span className="contact__card-data">sebastian-cruz-r</span>
-              <a href="https://www.linkedin.com/in/sebastian-cruz-r/" target="_blank" rel="noopener noreferrer" className="contact__button">View profile<i className="uil uil-angle-right contact__button-icon"></i></a>
+              <a href="https://www.linkedin.com/in/sebastian-cruz-r/" target="_blank" rel="noopener noreferrer" className="contact__button">View profile →</a>
             </div>
 
             <div className="contact__card">
-              <i className='uil uil-github-alt contact__button-icon'></i>
+              <Mark name="code"/>
               <h3 className="contact__card-title">GitHub</h3>
               <span className="contact__card-data">SCR08</span>
-              <a href="https://github.com/SCR08" target="_blank" rel="noopener noreferrer" className="contact__button">View repositories<i className="uil uil-angle-right contact__button-icon"></i></a>
+              <a href="https://github.com/SCR08" target="_blank" rel="noopener noreferrer" className="contact__button">View repositories →</a>
             </div>
           </div>
         </div>

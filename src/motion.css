@@ -1,0 +1,82 @@
+/* Targets and immediate state feedback are independent of motion settings. */
+.masthead a,.hamburger,.choices a,.switch button,.catalog button,.keys button,
+.reset,.details button,.footline a,.colophon nav a,.portfolio__pagination button,
+.work-area__tab,.contact__button,.out,.primary a,.scrollup{
+  min-height:44px;
+  min-width:44px;
+}
+.masthead nav a,.footline a,.primary a,.out,.colophon nav a,.contact__button{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.out{margin-top:10px}
+.catalog button:active,.switch button:active,.keys button:active,.zoom:active,
+.details button:active,.cta:active{scale:.96}
+.details button:disabled{opacity:.38;cursor:default;background:none;color:var(--title-color)}
+.window{position:relative;margin:24px 0;overflow:clip;border-radius:10px}
+.gallery{margin:0;touch-action:pan-y pinch-zoom;user-select:none}
+.gallery button:focus-visible{outline-offset:-5px}
+.gallery img{display:block}
+.zoom{
+  position:absolute;z-index:3;right:12px;top:12px;
+  display:grid;place-items:center;width:46px;height:46px;
+  color:var(--title-color);background:var(--body-color);
+  border:1px solid var(--line);border-radius:50%;box-shadow:0 2px 12px #0002;
+}
+.zoom svg{width:20px}
+.zoom:hover{color:var(--body-color);background:var(--title-color)}
+.curve button{opacity:.52}
+.curve [aria-pressed=true]{opacity:1}
+.curve button[aria-pressed=false]{z-index:1}
+.accordion [aria-pressed=false]{opacity:.65;min-width:44px}
+.showcase[data-expanded=true] .gallery{
+  height:clamp(240px,min(54vw,75svh),705px);
+  gap:0;background:var(--container-color)
+}
+.showcase[data-expanded=true] .gallery button[aria-pressed=false]{
+  pointer-events:none;opacity:0;min-width:0;flex:0;
+}
+.showcase[data-expanded=true] .curve button{width:100%}
+.showcase[data-expanded=true] img,.gallery button:only-child img{object-fit:contain}
+.showcase[data-expanded=true] .gallery button{cursor:grab}
+.gallery.dragging button{cursor:grabbing}
+@media(max-width:620px){
+  .accordion{gap:4px}
+  .accordion [aria-pressed=false]{min-width:44px}
+  .catalog button{padding-inline:10px}
+  .catalog>div{display:flex;flex-wrap:wrap}
+  .zoom{right:6px;top:6px;width:44px;height:44px}
+  .choices{padding:0 0 8px}
+  .masthead{padding-block:10px}
+  .letter{padding-top:32px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .symbol-layer{transition:opacity 200ms ease,filter 220ms ease}
+  .symbol-layer[opacity="0"]{filter:blur(4px)}
+  .switch button,.catalog button{transition:background-color 140ms,color 140ms}
+  .gallery{
+    transform:translateX(var(--drag,0px));
+    transition:transform 310ms cubic-bezier(.2,1.55,.32,1),height 320ms ease,gap 260ms;
+  }
+  .gallery.dragging{transition:none}
+  .gallery button{
+    transition:transform 310ms ease,flex 300ms ease,width 300ms ease,opacity 180ms;
+  }
+  .confirmed,.keys .unlocked,.shelf [aria-pressed=true] svg{
+    animation:confirm 320ms ease-out;
+  }
+  .confirmed{color:var(--accent-color);transform-origin:left}
+  .project-copy,.story-copy,.work-area__content{display:block;animation:unmask 240ms ease-out}
+  .work-area__content{display:grid}
+  .letter .eyeline,.letter h1,.letter p,.letter .primary,.masthead .opened{
+    animation:arrive 300ms ease-out backwards;
+  }
+  .letter h1{animation-delay:35ms}
+  .letter p{animation-delay:70ms}
+  .letter .primary{animation-delay:95ms}
+  .masthead .opened{animation:unmask 160ms ease-out}
+  @keyframes confirm{45%{scale:1.055}80%{scale:.992}}
+  @keyframes unmask{from{clip-path:inset(0 0 100%);opacity:.55}to{clip-path:inset(0);opacity:1}}
+  @keyframes arrive{from{opacity:0;translate:0 9px}to{opacity:1;translate:0}}
+}
