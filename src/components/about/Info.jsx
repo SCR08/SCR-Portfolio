@@ -7,7 +7,7 @@ const Info = () => {
         <i className='bx bx-briefcase-alt-2'></i>
 
             <h3 className="about__title">Web migrations</h3>
-                <span className="about__subtitle">40+ client websites</span>
+                <span className="about__subtitle">80+ client websites</span>
         </div>
 
         <div className="about__box">

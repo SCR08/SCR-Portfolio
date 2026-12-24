@@ -57,8 +57,8 @@ const CompanyWork = () => {
             <CaseStudy />
             <StudyLink className="out" href="/work/retail-migrations/">Read the migration case study →</StudyLink>
             <div className="work-area__portfolio-heading">
-              <h3>Selected live implementations</h3>
-              <p>Here are some of the stores I helped launch with the NMG team.</p>
+              <h3>Six stores worth exploring</h3>
+              <p>A mattress shopper might start with a size. Someone furnishing a dining room might start with a table. Here’s how six retailers organize their catalogs.</p>
             </div>
             <CompanyPortfolio />
           </div>

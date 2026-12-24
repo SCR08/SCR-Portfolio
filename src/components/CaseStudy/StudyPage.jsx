@@ -1,3 +1,4 @@
+import { FeaturedRetailers } from '../CompanyWork/CompanyPortfolio'
 import StudyLink from '../CaseStudy/StudyLink'
 import React from 'react'
 import studies from './studies.json'
@@ -39,6 +40,10 @@ export function StudyPage({slug}) {
             </figure>
           })}</div>}
         </section>)}
+      {slug === 'retail-migrations' && <section className="retail-examples">
+        <h2>Six stores on the same platform</h2>
+        <FeaturedRetailers />
+      </section>}
       <div className="study-actions">
         <StudyLink className="cta" href="/#contact">Discuss a project →</StudyLink>
         {project?.links.map(link=><a key={link.url} href={link.url}>{link.label} ↗</a>)}

@@ -1,8 +1,19 @@
 import React, { useState } from 'react';
 import MerchantCard from './MerchantCard';
-import { merchantsData } from './Data';
+import { merchantsData, featuredRetailers, disclaimer } from './Data';
 
 const ITEMS_PER_PAGE = 6;
+
+export function FeaturedRetailers() {
+  return (
+    <>
+      <div className="portfolio__container container grid">
+        {featuredRetailers.map(merchant => <MerchantCard key={merchant.id} merchant={merchant} />)}
+      </div>
+      <p className="merchant-disclaimer">{disclaimer}</p>
+    </>
+  );
+}
 
 const CompanyPortfolio = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -24,32 +35,36 @@ const CompanyPortfolio = () => {
 
   return (
     <>
-      <div className="portfolio__container container grid">
-        {currentMerchants.map((merchant) => (
-          <MerchantCard key={merchant.id} merchant={merchant} />
-        ))}
-      </div>
-      <div className="portfolio__pagination">
-        <button
-          type="button"
-          className="portfolio__item"
-          onClick={handlePrev}
-          disabled={currentPage === 1}
-        >
-          Previous
-        </button>
-        <span className="portfolio__page-indicator">
-          {currentPage} / {totalPages}
-        </span>
-        <button
-          type="button"
-          className="portfolio__item"
-          onClick={handleNext}
-          disabled={currentPage === totalPages}
-        >
-          Next
-        </button>
-      </div>
+      <FeaturedRetailers />
+      <details className="merchant-archive">
+        <summary>Explore {merchantsData.length} more retailers</summary>
+        <div className="portfolio__container container grid">
+          {currentMerchants.map((merchant) => (
+            <MerchantCard key={merchant.id} merchant={merchant} />
+          ))}
+        </div>
+        <div className="portfolio__pagination">
+          <button
+            type="button"
+            className="portfolio__item"
+            onClick={handlePrev}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+          <span className="portfolio__page-indicator">
+            {currentPage} / {totalPages}
+          </span>
+          <button
+            type="button"
+            className="portfolio__item"
+            onClick={handleNext}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
+        </div>
+      </details>
     </>
   );
 };

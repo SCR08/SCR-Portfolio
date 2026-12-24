@@ -9,9 +9,9 @@ import ProjectGallery from './ProjectGallery'
 import '../Work/work.css'
 
 const worlds = [
-  ['racing','Grand Prix','Off track','I build websites and React tools. After moving 40+ retail sites, I still check the fastest route from the homepage to a product.',helmet],
-  ['firenze','Firenze','Journal','I design and build websites in English and Spanish. I’ve moved 40+ retail sites and built tools to make the next redesign easier.',florence],
-  ['keep','The Keep','Lore','I help people find their way through complex websites. I’ve rebuilt 40+ retail sites and designed forms that follow up with customers.',keep]
+  ['racing','Grand Prix','Off track','I build websites and React tools. After working on 80+ retail sites, I still check the fastest route from the homepage to a product.',helmet],
+  ['firenze','Firenze','Journal','I design and build websites in English and Spanish. I’ve worked on 80+ retail sites and built tools to make the next redesign easier.',florence],
+  ['keep','The Keep','Lore','I help people find their way through complex websites. I’ve helped rebuild 80+ retail sites and designed forms that follow up with customers.',keep]
 ]
 const mode=React.createContext(null)
 function initialMode(){

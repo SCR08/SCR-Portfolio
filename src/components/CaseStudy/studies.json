@@ -40,9 +40,9 @@
     ]
   },
   "retail-migrations": {
-    "name": "Nationwide Marketing Group", "area": "nmg", "role": "Web implementation and migration", "scope": "40+ retailer websites",
+    "name": "Nationwide Marketing Group", "area": "nmg", "role": "Web implementation and migration", "scope": "80+ retailer websites",
     "title": "Moving a store without losing the aisles",
-    "intro": "I migrated and redesigned more than 40 independent retail websites with the Nationwide Marketing Group team.",
+    "intro": "I worked on migrations and redesigns for more than 80 independent retail websites with the Nationwide Marketing Group team.",
     "sections": [
       ["One CMS, different stores", "A ten-page site and a sixty-page site can run on the same CMS and still need very different navigation. Each retailer brought its own catalog, branding and mix of existing content."],
       ["What I reused", "I rebuilt page layouts and navigation with reusable components. That gave me a starting point for the next store while leaving room for different category structures. I worked with designers, migration specialists and account managers to resolve content and layout issues."],

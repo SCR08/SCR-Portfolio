@@ -1,3 +1,16 @@
+export const featuredRetailers = [
+  ['dinettedepot', 'Dinette Depot', 'Custom dining furniture, with separate paths to tables, chairs and stools.'],
+  ['abcdiscountappliances', 'ABC Discount Appliances', 'A buying guide for first-time shoppers alongside shortcuts to appliance categories.'],
+  ['bedtimemattressandmore', 'Bedtime Mattress & More', 'Three ways to narrow a mattress search by size, comfort or brand.'],
+  ['billmans', 'Billmans', 'One storefront for appliances, flooring, furniture and the local hardware store.'],
+  ['sydsofkeene', 'Syd’s Carpet and Snooze Room', 'Flooring and bedding share the main menu with furniture and accessories.'],
+  ['buzzyshomefurnishings', 'Buzzy’s Home Furnishings', 'Room-by-room shopping with appointment booking and delivery details close at hand.']
+].map(([domain, name, caption]) => ({
+  id: domain, name, caption,
+  url: 'https://www.' + domain + '.com/',
+  image: '/work/retail/' + domain + '.jpg'
+}));
+
 export const merchantsData = [
   { id: 1, name: 'NW Gallery Furniture', url: 'https://www.nwgalleryfurniture.com/', image: 'https://image.thum.io/get/width/600/https://www.nwgalleryfurniture.com/' },
   { id: 2, name: "Abernathy's Complete Home Furnishings", url: 'https://www.abernathysfurniture.com/', image: 'https://image.thum.io/get/width/600/https://www.abernathysfurniture.com/' },
@@ -32,7 +45,7 @@ export const merchantsData = [
   { id: 31, name: 'Topline Appliance', url: 'https://toplinesuperstore.net/', image: 'https://image.thum.io/get/width/600/https://toplinesuperstore.net/' }
 ];
 
-export const disclaimer = 'Implementation contribution by Sebastian Cruz as part of the NMG team. Brand and site content remain the property of their respective owners.';
+export const disclaimer = 'I worked on these migrations with the NMG team. Retailers own their content and may have updated their sites since launch.';
 
 export const everbridalWork = [
   {
