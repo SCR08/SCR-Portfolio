@@ -18,19 +18,31 @@ const CompanyWork = () => {
     return workAreas.find(item => item.id === area)?.id || 'nmg'
   });
 
+  function navigate(event, index) {
+    const last = workAreas.length - 1;
+    const next = { ArrowLeft: index ? index - 1 : last, ArrowRight: index === last ? 0 : index + 1, Home: 0, End: last };
+    if (!Object.hasOwn(next, event.key)) return;
+    event.preventDefault();
+    const area = workAreas[next[event.key]];
+    setActiveArea(area.id);
+    document.getElementById('work-tab-' + area.id).focus();
+  }
+
   return (
     <section className="professional-work section" id="my-work">
       <h2 className="section__title">Experience</h2>
       <span className="section__subtitle">Retail migrations, registration forms and freelance projects</span>
 
       <div className="work-area__tabs container" role="tablist" aria-label="Professional work areas">
-        {workAreas.map((area) => (
+        {workAreas.map((area, index) => (
           <button
             type="button"
             role="tab"
             id={`work-tab-${area.id}`}
             aria-selected={activeArea === area.id}
-            aria-controls={`work-panel-${area.id}`}
+            aria-controls="work-panel"
+            tabIndex={activeArea === area.id ? 0 : -1}
+            onKeyDown={event => navigate(event, index)}
             className={`work-area__tab ${activeArea === area.id ? 'work-area__tab--active' : ''}`}
             onClick={() => setActiveArea(area.id)}
             key={area.id}
@@ -42,7 +54,7 @@ const CompanyWork = () => {
 
       <div
         className="work-area__panel container"
-        id={`work-panel-${activeArea}`}
+        id="work-panel"
         role="tabpanel"
         aria-labelledby={`work-tab-${activeArea}`}
         tabIndex="0"

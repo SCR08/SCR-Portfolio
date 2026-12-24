@@ -49,14 +49,32 @@ export function Switch(){
 export function Home(){
   const {theme}=React.useContext(mode)
   const [,,personal,story,art]=worlds[theme]
-  const paths = [['work','Work'],['my-work','Experience'],['services','Services'],['about','About'],['personal',personal]]
+  const paths = [['work','Work'],['services','Services'],['my-work','Experience'],['about','About'],['personal',personal]]
 
   const [menu,open]=useState(false)
   const hero=useRef()
+  const masthead=useRef()
   const menuButton=useRef()
   const navigation=useRef()
   useEffect(()=>{
-    if(menu)navigation.current.querySelector('a').focus({preventScroll:true})
+    if(!menu)return
+    const header=masthead.current
+    const mobile=window.matchMedia('(max-width: 860px)')
+    const closeMenu=()=>open(false)
+    // On touch browsers a blur may have no relatedTarget even for a tap
+    // inside the menu. Only dismiss when the new target is actually outside.
+    const dismissOutside=event=>{
+      if(!header.contains(event.target))closeMenu()
+    }
+    navigation.current.querySelector('a').focus({preventScroll:true})
+    document.addEventListener('pointerdown',dismissOutside)
+    document.addEventListener('focusin',dismissOutside)
+    mobile.addEventListener('change',closeMenu)
+    return ()=>{
+      document.removeEventListener('pointerdown',dismissOutside)
+      document.removeEventListener('focusin',dismissOutside)
+      mobile.removeEventListener('change',closeMenu)
+    }
   },[menu])
   useEffect(()=>{
     const el=hero.current
@@ -72,15 +90,19 @@ export function Home(){
   },[])
   return <div ref={hero} className="landing" id="home">
     <div className="scene"><img alt="" src={art}/></div>
-    <header className="masthead" onKeyDown={e=>{
+    <header ref={masthead} className="masthead" onKeyDown={e=>{
       if(menu && e.key==='Escape'){open(false);menuButton.current.focus()}
-    }} onBlur={e=>{
-      if(menu && !e.currentTarget.contains(e.relatedTarget))open(false)
     }}>
-      <a href="#home" className="signature"><Mark name="brand"/>SCR<em>08</em></a>
-      <nav id="main-nav" ref={navigation} className={menu?'opened':''}>{paths.map(([id,text])=><a key={id} href={'#'+id} onClick={()=>open(false)}>{text}</a>)}</nav>
+      <a href="#home" className="signature" aria-label="SCR08 home" onClick={()=>open(false)}><Mark name="brand"/>SCR<em>08</em></a>
+      <nav id="main-nav" aria-label="Main" ref={navigation} className={menu?'opened':''}>
+        {paths.map(([id,text])=><a key={id} href={'#'+id} onClick={()=>open(false)}>{text}</a>)}
+        <Switch/>
+      </nav>
       <a className="cta" href="#contact" onClick={()=>open(false)}>Get in touch <Mark name="arrow"/></a>
-      <button ref={menuButton} aria-controls="main-nav" aria-expanded={menu} className="hamburger" onClick={()=>open(!menu)}>{menu?'Close ×':'Menu +'}</button>
+      <button type="button" ref={menuButton} aria-controls="main-nav" aria-expanded={menu}
+        className="hamburger" onClick={()=>open(current=>!current)}>
+        {menu?'Close':'Menu'} <span aria-hidden="true">{menu?'×':'+'}</span>
+      </button>
     </header>
     <div className="letter">
       <div className="eyeline">Front-end developer &amp; UX designer</div>

@@ -261,3 +261,6 @@
 }
 .retail-examples h2 { text-align:center; padding: 2rem 0; }
 .merchant-archive:not([open]) > .portfolio__container { display: none; }
+.archive-heading { scroll-margin-top:1rem; padding:.75rem 0; }
+.archive-heading:focus-visible { outline:2px solid var(--accent-color); }
+.merchant-archive .portfolio__item { min-height:44px; }

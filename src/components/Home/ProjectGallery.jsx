@@ -5,11 +5,15 @@ import {projectsData, projectsNav} from '../Work/Data'
 import {Mark} from './Artifacts'
 
 function ProjectGallery({accordion}) {
-  const [filter, choose] = useState('All')
-  const [index, select] = useState(() => {
-    const slug = new URLSearchParams(window.location.search).get('project')
-    return Math.max(0, projectsData.findIndex(item => item.slug === slug))
+  const [initial] = useState(() => {
+    const params = new URLSearchParams(window.location.search)
+    const project = projectsData.find(item => item.slug === params.get('project'))
+    const category = project && project.category === params.get('filter') ? project.category : 'All'
+    const list = projectsData.filter(item => category === 'All' || item.category === category)
+    return { category, index: Math.max(0, list.indexOf(project)) }
   })
+  const [filter, choose] = useState(initial.category)
+  const [index, select] = useState(initial.index)
   const [expanded, expand] = useState(false)
   const items = projectsData.filter(p => filter === 'All' || filter === p.category)
   const project = items[index]
@@ -124,7 +128,7 @@ function ProjectGallery({accordion}) {
           <div key={project.id} className="project-copy">
             <h3>{project.title}</h3><p>{project.description}</p>
             <p className="tags">{project.tags.join('  ·  ')}</p>
-            <StudyLink className="out" href={'/work/'+project.slug+'/'}>Read case study →</StudyLink>
+            <StudyLink className="out" href={'/work/'+project.slug+'/'+(filter==='All'?'':'?filter='+encodeURIComponent(filter))}>Read case study →</StudyLink>
             {project.links.map(l=><a className="out" href={l.url} key={l.url} rel="noreferrer" target="_blank">{l.label} <Mark name="arrow"/></a>)}
           </div>
         </div>

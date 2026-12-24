@@ -15,7 +15,11 @@ export function StudyPage({slug}) {
   const project = projectsData.find(item => item.slug === slug)
   const client = freelanceWork.find(item => item.id === slug)
   const next = ids[(ids.indexOf(slug)+1)%ids.length]
-  const back = study.area ? 'area='+study.area+'#my-work' : 'project='+slug+'#work'
+  const params = new URLSearchParams(study.area ? {area:study.area} : {project:slug})
+  if (project && new URLSearchParams(window.location.search).get('filter') === project.category) {
+    params.set('filter',project.category)
+  }
+  const back = params.toString()+(study.area?'#my-work':'#work')
   return <main className="study">
     <header><StudyLink href={'/?'+back}>← {study.area ? 'Experience' : 'Selected work'}</StudyLink><Switch/></header>
     <article>

@@ -13,6 +13,7 @@ const ScrollUp = () => {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
 
     return () => {
@@ -21,6 +22,7 @@ const ScrollUp = () => {
   }, []);
 
   const scrollToTop = () => {
+    document.querySelector('.masthead .signature')?.focus({preventScroll:true});
     window.scrollTo({
       top: 0,
       behavior: 'auto',
